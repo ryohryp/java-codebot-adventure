@@ -82,14 +82,43 @@ public class Main {
         }
     }
 
+    static boolean isDefeated(int hp) {
+        return hp <= 0;
+    }
+
+    static int failures = 0;
+
+    static void check(String title, boolean passed) {
+        if (passed) {
+            System.out.println(title + "：OK");
+        } else {
+            System.out.println(title + "：NG");
+            failures = failures + 1;
+        }
+    }
+
+    static void runTests() {
+        check("HPが0なら敗北", isDefeated(0));
+        check("HPが-5でも敗北", isDefeated(-5));
+        check("HPが1なら生存", !isDefeated(1));
+        check("ダメージ後のHPは0未満にならない", damage(25, 30) == 0);
+        check("回復は最大HPを超えない", heal(95, 100, 20) == 100);
+        System.out.println("失敗：" + failures + "件");
+        if (failures > 0) System.exit(1);
+    }
+
     public static void main(String[] args) {
+        if (args.length > 0 && args[0].equals("--test")) {
+            runTests();
+            return;
+        }
         Hero hero = new Hero("コードボット");
-        Enemy enemy = new Enemy("スライム", 65, 8);
+        Enemy enemy = new Enemy("鏡の勇者", 85, 12);
         int turn = 0;
         Scanner scanner = new Scanner(System.in);
         System.out.println("名前：" + hero.name + " レベル：" + hero.level);
         System.out.println("相手：" + enemy.name);
-        while (hero.hp > 0 && enemy.hp > 0 && turn < 10) {
+        while (!isDefeated(hero.hp) && !isDefeated(enemy.hp) && turn < 10) {
             System.out.println("道具：" + hero.items);
             System.out.println("1：攻撃  2：回復薬  3：保存  4：読込  0：終了");
             if (!scanner.hasNextLine()) {
@@ -110,7 +139,10 @@ public class Main {
                 continue;
             }
             if (command.equals("1")) {
-                enemy.hp = damage(enemy.hp, hero.attack);
+                enemy.hp = enemy.hp - hero.attack;
+                if (isDefeated(enemy.hp)) {
+                    enemy.hp = 0;
+                }
             } else if (command.equals("2")) {
                 if (hero.items.isEmpty()) {
                     System.out.println("回復薬がありません。");
@@ -123,14 +155,14 @@ public class Main {
                 System.out.println("1〜4、0のどれかを入力してね。");
                 continue;
             }
-            if (enemy.hp > 0) {
+            if (!isDefeated(enemy.hp)) {
                 hero.hp = damage(hero.hp, enemy.attack);
             }
             System.out.println("ターン" + turn + "：自分HP " + hero.hp + " / 敵HP " + enemy.hp);
         }
-        if (enemy.hp <= 0) {
+        if (isDefeated(enemy.hp)) {
             System.out.println("勝利！");
-        } else if (hero.hp <= 0) {
+        } else if (isDefeated(hero.hp)) {
             System.out.println("敗北……");
         } else if (turn >= 10) {
             System.out.println("10回の入力で戦闘を終了した。");
