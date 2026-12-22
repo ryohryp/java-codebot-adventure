@@ -1,0 +1,31 @@
+# コードボットのJava冒険
+
+note連載「AI万能の俺、転生したら名前すら表示できなかった【Java入門】」のサンプルコードです。
+物語と一緒に、小さなテキストRPGを少しずつ作ります。
+
+## 各話のコード
+- [第1話の記事](https://note.com/yakinbo/n/n8d610603c821)
+- [第1話の完成コード](https://github.com/ryohryp/java-codebot-adventure/tree/episode-01)
+- [第1話のZIP](https://github.com/ryohryp/java-codebot-adventure/archive/refs/tags/episode-01.zip)
+
+mainには公開済みの最新話を置き、各話の完成時点は episode-01、episode-02 のようなタグで残します。
+
+## 実行する
+JDK 25を用意し、ダウンロードしたフォルダをVS Codeで開き、ターミナルで次を実行します。
+
+```sh
+java Main.java
+```
+
+コンパイルしてから実行する場合：
+
+```sh
+javac -encoding UTF-8 Main.java
+java Main
+```
+
+## 改造・修正提案
+サンプルコードはMITライセンスです。自由に改造・再利用できます。
+修正案はForkとPull Request、質問・不具合報告はIssueで歓迎します。
+教材本編に取り込む変更は、学習順序と動作を確認してからマージします。
+記事本文・漫画・キャラクター素材はこのリポジトリのライセンスの対象外です。
