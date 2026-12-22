@@ -1,6 +1,18 @@
 import java.util.Scanner;
 
 public class Main {
+    static int damage(int hp, int amount) {
+        int result = hp - amount;
+        if (result < 0) result = 0;
+        return result;
+    }
+
+    static int heal(int hp, int maxHp, int amount) {
+        int result = hp + amount;
+        if (result > maxHp) result = maxHp;
+        return result;
+    }
+
     public static void main(String[] args) {
         String name = "コードボット";
         int level = 1;
@@ -24,18 +36,15 @@ public class Main {
             }
             turn = turn + 1;
             if (command.equals("1")) {
-                enemyHp = enemyHp - attack;
-                if (enemyHp <= 0) enemyHp = 0;
+                enemyHp = damage(enemyHp, attack);
             } else if (command.equals("2")) {
-                hp = hp + 20;
-                if (hp > maxHp) hp = maxHp;
+                hp = heal(hp, maxHp, 20);
             } else {
                 System.out.println("1、2、0のどれかを入力してね。");
                 continue;
             }
             if (enemyHp > 0) {
-                hp = hp - 8;
-                if (hp < 0) hp = 0;
+                hp = damage(hp, 8);
             }
             System.out.println("ターン" + turn + "：自分HP " + hp + " / 敵HP " + enemyHp);
         }
