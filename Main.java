@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
         String name = "コードボット";
@@ -7,13 +9,31 @@ public class Main {
         int enemyHp = 65;
         int attack = 30;
         int turn = 0;
+        Scanner scanner = new Scanner(System.in);
         System.out.println("名前：" + name + " レベル：" + level);
         while (hp > 0 && enemyHp > 0 && turn < 10) {
+            System.out.println("1：攻撃  2：回復  0：終了");
+            if (!scanner.hasNextLine()) {
+                System.out.println("入力が終わりました。");
+                break;
+            }
+            String command = scanner.nextLine();
+            if (command.equals("0")) {
+                System.out.println("戦闘を中断した。");
+                break;
+            }
             turn = turn + 1;
-            enemyHp = enemyHp - attack;
-            if (enemyHp <= 0) {
-                enemyHp = 0;
+            if (command.equals("1")) {
+                enemyHp = enemyHp - attack;
+                if (enemyHp <= 0) enemyHp = 0;
+            } else if (command.equals("2")) {
+                hp = hp + 20;
+                if (hp > maxHp) hp = maxHp;
             } else {
+                System.out.println("1、2、0のどれかを入力してね。");
+                continue;
+            }
+            if (enemyHp > 0) {
                 hp = hp - 8;
                 if (hp < 0) hp = 0;
             }
@@ -23,8 +43,9 @@ public class Main {
             System.out.println("勝利！");
         } else if (hp <= 0) {
             System.out.println("敗北……");
-        } else {
-            System.out.println("10ターンで戦闘を終了した。");
+        } else if (turn >= 10) {
+            System.out.println("10回の入力で戦闘を終了した。");
         }
+        scanner.close();
     }
 }
