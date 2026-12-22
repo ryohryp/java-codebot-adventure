@@ -8,8 +8,12 @@ note連載「AI万能の俺、転生したら名前すら表示できなかっ�
 - [第1話の完成コード](https://github.com/ryohryp/java-codebot-adventure/tree/episode-01)
 - [第1話のZIP](https://github.com/ryohryp/java-codebot-adventure/archive/refs/tags/episode-01.zip)
 
+- [第2話の記事](https://note.com/yakinbo/n/n2f89b8c8b7b8)
 - [第2話の完成コード](https://github.com/ryohryp/java-codebot-adventure/tree/episode-02)
 - [第2話のZIP](https://github.com/ryohryp/java-codebot-adventure/archive/refs/tags/episode-02.zip)
+
+- [第3話の完成コード](https://github.com/ryohryp/java-codebot-adventure/tree/episode-03)
+- [第3話のZIP](https://github.com/ryohryp/java-codebot-adventure/archive/refs/tags/episode-03.zip)
 
 mainには公開済みの最新話を置き、各話の完成時点は episode-01、episode-02 のようなタグで残します。
 
