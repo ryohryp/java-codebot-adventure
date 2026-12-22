@@ -4,20 +4,27 @@ public class Main {
         int level = 1;
         int maxHp = 100;
         int hp = maxHp;
-        int enemyHp = 25;
+        int enemyHp = 65;
         int attack = 30;
-        System.out.println("名前：" + name);
-        System.out.println("レベル：" + level);
-        System.out.println("HP：" + hp + "/" + maxHp);
-        System.out.println("スライムのHP：" + enemyHp);
-        enemyHp = enemyHp - attack;
-        System.out.println("攻撃後：" + enemyHp);
-        if (enemyHp <= 0) {
-            enemyHp = 0;
-            System.out.println("スライムを倒した！");
-        } else {
-            System.out.println("スライムはまだ元気だ！");
+        int turn = 0;
+        System.out.println("名前：" + name + " レベル：" + level);
+        while (hp > 0 && enemyHp > 0 && turn < 10) {
+            turn = turn + 1;
+            enemyHp = enemyHp - attack;
+            if (enemyHp <= 0) {
+                enemyHp = 0;
+            } else {
+                hp = hp - 8;
+                if (hp < 0) hp = 0;
+            }
+            System.out.println("ターン" + turn + "：自分HP " + hp + " / 敵HP " + enemyHp);
         }
-        System.out.println("残りの敵HP：" + enemyHp);
+        if (enemyHp <= 0) {
+            System.out.println("勝利！");
+        } else if (hp <= 0) {
+            System.out.println("敗北……");
+        } else {
+            System.out.println("10ターンで戦闘を終了した。");
+        }
     }
 }
